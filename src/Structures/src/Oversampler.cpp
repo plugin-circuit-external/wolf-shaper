@@ -23,6 +23,19 @@ Oversampler::~Oversampler()
     free(fBuffer);
 }
 
+void Oversampler::reserve(int maxRatio, uint32_t maxNumSamples)
+{
+    const uint32_t capacity = maxNumSamples * maxRatio;
+
+    if (fCurrentCapacity < capacity)
+    {
+        fBuffer[0] = (float *)realloc(fBuffer[0], capacity * sizeof(float));
+        fBuffer[1] = (float *)realloc(fBuffer[1], capacity * sizeof(float));
+
+        fCurrentCapacity = capacity;
+    }
+}
+
 float **Oversampler::upsample(int ratio, uint32_t numSamples, double sampleRate, const float *const *audio)
 {
     if (fSampleRate != sampleRate * ratio || fRatio != ratio)

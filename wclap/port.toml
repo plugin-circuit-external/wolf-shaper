@@ -1,0 +1,62 @@
+title = "Wolf Shaper"
+description = "Waveshaper with a curve you draw"
+authors = ["Patrick Desaulniers"]
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/wolf-plugins/wolf-shaper"
+# Its three borrowed functions are components below
+own = ["src/Utils/src/Mathf.cpp"]
+
+[upstream]
+repository = "https://github.com/wolf-plugins/wolf-shaper"
+commit = "4d7b6a1805d774fad553323bc9325c508428ac9e"
+changes = "Built for WebAssembly with a newer DPF, with the editor as a separate web module. Damaged curves are refused, the oversampling buffer is allocated ahead, and mouse wheels with fractions of a step work."
+
+# The two fonts of the editor, compiled in as arrays
+[[component]]
+name = "Chivo"
+kind = "font"
+license = "OFL-1.1"
+url = "https://github.com/Omnibus-Type/Chivo"
+copyright = ["Copyright (c) 2011-2015, Omnibus-Type (www.omnibus-type.com|omnibus.type@gmail.com)"]
+paths = ["src/Resources/Fonts"]
+notice = ["resources/fonts/Chivo/SIL Open Font License.txt"]
+
+# Compiled into DPF's Resources.cpp, draws the menu and the labels
+[[component]]
+name = "DejaVu Sans"
+kind = "font"
+license = "Bitstream-Vera AND LicenseRef-Public-Domain"
+url = "https://dejavu-fonts.github.io"
+notice = ["dpf/dgl/src/resources/LICENSE-DejaVuSans.ttf.txt"]
+
+[[component]]
+name = "DSPFilters"
+license = "MIT"
+url = "https://github.com/vinniefalco/DSPFilters"
+copyright = ["Copyright (c) 2009 by Vinnie Falco"]
+paths = ["libs/DSPFilters"]
+notice = ["libs/DSPFilters/include/DspFilters/Common.h"]
+
+# A function in Mathf.cpp comes from it
+[[component]]
+name = "V8"
+license = "BSD-3-Clause"
+url = "https://v8.dev"
+copyright = ["Copyright 2015 The Chromium Authors. All rights reserved."]
+notice = ["src/Utils/src/Mathf.cpp:72-98"]
+
+# A function in Mathf.cpp comes from it
+[[component]]
+name = "js-hexfloat"
+license = "MIT"
+url = "https://github.com/dankogai/js-hexfloat"
+copyright = ["Copyright (c) 2016 Dan Kogai"]
+notice = ["src/Utils/src/Mathf.cpp:208-226"]
+
+# A function in Mathf.cpp comes from it
+[[component]]
+name = "ispc"
+license = "BSD-3-Clause"
+url = "https://github.com/ispc/ispc"
+copyright = ["Copyright (c) 2010-2011, Intel Corporation"]
+notice = ["src/Utils/src/Mathf.cpp:280-309"]

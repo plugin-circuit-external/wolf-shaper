@@ -404,7 +404,8 @@ double parseHexFloat(char const *ptr, char **endPointer)
     ++ptr; // skip the 'p'
 
     // interestingly enough, the exponent is provided base 10..
-    int exponent = (int)std::strtol(ptr, endPointer, 10);
+    // (anything beyond +-2000 is 0 or infinite)
+    const int exponent = (int)clamp(std::strtol(ptr, endPointer, 10), -2000L, 2000L);
 
     // Does stdlib exp2() guarantee exact results for integer n where can
     // be represented exactly as doubles?  I would hope so but am not sure,

@@ -1,5 +1,7 @@
 # Wolf Shaper [![Build Status](https://img.shields.io/github/actions/workflow/status/wolf-plugins/wolf-shaper/dpf-makefile-action.yml?branch=master)](https://github.com/wolf-plugins/wolf-shaper/actions/workflows/dpf-makefile-action.yml)
 
+This fork is a modified version: it adds a WebAssembly build ([WebCLAP](https://github.com/WebCLAP)) of [Wolf Shaper](https://github.com/wolf-plugins/wolf-shaper), see [wclap/NOTES.md](wclap/NOTES.md). It is not an official build. The licence is the original's, GPL-3.0-or-later.
+
 ![Wolf Shaper](https://raw.githubusercontent.com/wolf-plugins/wolf-shaper/master/docs/images/screenshot.png)
 
 Wolf Shaper is a waveshaper plugin with a graph editor. It can be built as an LV2, VST or CLAP plugin and as a standalone Jack application.

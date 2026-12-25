@@ -11,7 +11,8 @@ NanoWheel::NanoWheel(Widget *parent, Size<uint> size) noexcept
       fIsHovered(true),
       fValue(0),
       fMin(0),
-      fMax(0)
+      fMax(0),
+      fScrollRest(0.0)
 {
     setSize(size);
 }
@@ -59,7 +60,16 @@ bool NanoWheel::onScroll(const ScrollEvent &ev)
     if (!contains(ev.pos))
         return false;
 
-    setValue(getValue() + ev.delta.getY(), true);
+    // touchpads and some mouse wheels send fractions of a step
+    fScrollRest += ev.delta.getY();
+
+    const int steps = static_cast<int>(fScrollRest + (fScrollRest > 0.0 ? 0.05 : -0.05));
+
+    if (steps != 0)
+    {
+        fScrollRest = 0.0;
+        setValue(getValue() + steps, true);
+    }
 
     return true;
 }

@@ -32,7 +32,7 @@ WolfShaperUI::WolfShaperUI()
     const uint knobsLabelBoxWidth = 66 * scaleFactor;
     const uint knobsLabelBoxHeight = 21 * scaleFactor;
 
-    setGeometryConstraints(minWidth * scaleFactor, minHeight * scaleFactor, false, false);
+    setGeometryConstraints(minWidth * scaleFactor, minHeight * scaleFactor);
 
     if (scaleFactor != 1.0)
     {

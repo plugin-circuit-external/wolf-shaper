@@ -564,20 +564,58 @@ void Graph::rebuildFromString(const char *serializedGraph)
 {
     char *rest = (char *)serializedGraph;
 
+    // every number must be there and be followed by its separator
+    const auto readFloat = [&rest](float &value) {
+        char *end = rest;
+        value = wolf::parseHexFloat(rest, &end);
+
+        if (end == rest || *end != ',' || !std::isfinite(value))
+            return false;
+
+        rest = end + 1;
+        return true;
+    };
+
+    const float tolerance = 0.001f;
     int i = 0;
 
-    do
+    while (*rest != '\0' && i < maxVertices)
     {
-        const float x = wolf::parseHexFloat(rest, &rest);
-        const float y = wolf::parseHexFloat(++rest, &rest);
-        const float tension = wolf::parseHexFloat(++rest, &rest);
-        const CurveType type = static_cast<CurveType>(std::strtol(++rest, &rest, 10));
+        float x, y, tension;
 
-        Vertex vertex = Vertex(x, y, tension, type, this);
+        if (!readFloat(x) || !readFloat(y) || !readFloat(tension))
+            break;
 
-        vertices[i++] = vertex;
+        char *end = rest;
+        const long type = std::strtol(rest, &end, 10);
 
-    } while (strcmp(++rest, "\0") != 0);
+        if (end == rest || *end != ';' || type < SingleCurve || type > WaveCurve)
+            break;
+
+        // from left to right and inside the graph, except for rounding
+        const float left = i > 0 ? vertices[i - 1].x : 0.0f;
+
+        if (x < left - tolerance || x > 1.0f + tolerance || std::abs(y - 0.5f) > 0.5f + tolerance || std::abs(tension) > 100.0f + tolerance)
+            break;
+
+        rest = end + 1;
+
+        vertices[i++] = Vertex(std::max(x, left), y, tension, static_cast<CurveType>(type), this);
+    }
+
+    if (*rest == '\0' && i >= 2 && vertices[0].x <= tolerance && vertices[i - 1].x >= 1.0f - tolerance)
+    {
+        // the ends of the graph
+        vertices[0].x = 0.0f;
+        vertices[i - 1].x = 1.0f;
+    }
+    else
+    {
+        // damaged, or more vertices than there is room for: start over with a straight line
+        vertices[0] = Vertex(0.0f, 0.0f, 0.0f, CurveType::SingleCurve, this);
+        vertices[1] = Vertex(1.0f, 1.0f, 0.0f, CurveType::SingleCurve, this);
+        i = 2;
+    }
 
     vertexCount = i;
 }

@@ -365,6 +365,11 @@ protected:
         inputIndicatorPos = wolf::clamp(inputIndicatorPos, -deadZone, 1.0f);
     }
 
+    void activate() override
+    {
+        oversampler.reserve(16, getBufferSize());
+    }
+
     void run(const float **inputs, float **outputs, uint32_t frames) override
     {
         const auto lockSucceeded = mutex.tryLock();

@@ -47,6 +47,7 @@ private:
     int fValue;
     int fMin;
     int fMax;
+    double fScrollRest;
 
     DISTRHO_LEAK_DETECTOR(NanoWheel)
 };

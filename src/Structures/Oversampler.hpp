@@ -13,6 +13,9 @@ public:
     Oversampler();
     ~Oversampler();
 
+    /** Makes room for blocks of up to numSamples * ratio, so that upsample() doesn't have to. Not for the audio thread. */
+    void reserve(int maxRatio, uint32_t maxNumSamples);
+
     float **upsample(int ratio, uint32_t numSamples, double sampleRate, const float *const *audio);
     void downsample(float **targetBuffer);
 
