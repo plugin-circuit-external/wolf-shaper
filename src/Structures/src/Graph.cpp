@@ -592,20 +592,19 @@ void Graph::rebuildFromString(const char *serializedGraph)
         if (end == rest || *end != ';' || type < SingleCurve || type > WaveCurve)
             break;
 
-        // from left to right and inside the graph, except for rounding
-        const float left = i > 0 ? vertices[i - 1].x : 0.0f;
-
-        if (x < left - tolerance || x > 1.0f + tolerance || std::abs(y - 0.5f) > 0.5f + tolerance || std::abs(tension) > 100.0f + tolerance)
+        // Inside the graph, except for rounding. Moving vertices while a horizontal warp is on can change their order, and put one a
+        // few pixels beyond the right edge
+        if (std::abs(x - 0.5f) > 0.51f || std::abs(y - 0.5f) > 0.5f + tolerance || std::abs(tension) > 100.0f + tolerance)
             break;
 
         rest = end + 1;
 
-        vertices[i++] = Vertex(std::max(x, left), y, tension, static_cast<CurveType>(type), this);
+        vertices[i++] = Vertex(x, y, tension, static_cast<CurveType>(type), this);
     }
 
     if (*rest == '\0' && i >= 2 && vertices[0].x <= tolerance && vertices[i - 1].x >= 1.0f - tolerance)
     {
-        // the ends of the graph
+        // the ends of the graph. getValueAt() relies on them to stay inside the array, whatever the order in between
         vertices[0].x = 0.0f;
         vertices[i - 1].x = 1.0f;
     }

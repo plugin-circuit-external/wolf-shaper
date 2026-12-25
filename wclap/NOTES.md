@@ -17,15 +17,17 @@ The same mouse script gives the same curves and values as the original's editor,
 same width the pictures are the same to one shade in WebKit and Firefox, and to a few pixels in Chromium. At 200 % they differ only in the
 topmost row of pixels, where the original's has a dark line. The Mac's window is 612 wide at 100 %, the page 611 as the original asks for.
 
-`module.wasm` was compared with the original, built natively without `-ffast-math`, in 26 scenes of 30 s at 44.1, 48 and 96 kHz: six
-curves, all curve and warp types, every oversampling, automation, curves changed while it plays. With the same maths library (musl) as
-the module the two are at most -157 dB apart, 36 of the 78 renders are identical to the bit. With Apple's maths library the
-largest difference is -66 dB, in one scene with a wave curve.
+`module.wasm` was compared with the original, built natively without `-ffast-math`, in 30 scenes of 30 s at 44.1, 48 and 96 kHz: ten
+curves, four of them unsorted, all curve and warp types, every oversampling, automation, curves changed while it plays. With the same maths
+library (musl) as the module the two are at most -157 dB apart, 42 of the 90 renders are identical to the bit. With Apple's maths library
+the largest difference is -66 dB, in one scene with a wave curve.
 
-Against the released 1.0.2 for the Mac, which is built with `-ffast-math`: all scenes are at most -55 dB apart, with these exceptions at
-96 kHz. In two scenes with 99 vertices the release puts out NaN from some moment on, this build doesn't. In the one that changes curves
-while playing, 2815 samples are up to -18 dB apart. Built with `-ffast-math` by today's Apple clang 17, the original loses the filter of
-its oversampling, because DSPFilters compares with infinity. So this build doesn't use that option.
+The released 1.0.2 for the Mac is at most -55 dB apart, except at 96 kHz where curves change while playing: there 2815 samples are up to
+-18 dB apart. That comes from one fused multiply-add in `ParamSmooth::getSmoothedValue` on ARM, neither build is faulty. In three scenes at
+96 kHz the release puts out NaN from some moment on. This build doesn't, nor does the original built without `-ffast-math`.
+
+Built with `-ffast-math` by Apple clang 17, the original loses the filter of its oversampling, because DSPFilters compares with infinity.
+So this build doesn't use that option.
 
 ## What doesn't
 
@@ -42,7 +44,8 @@ Not tested: the page in a native host, touch.
 
 - `dpf` is a newer DPF (d4c2ce6), because the old one can't draw with WebGL. For it one call in `WolfShaperUI.cpp` lost an argument and
   the two Makefiles an option that it refuses.
-- `Graph.cpp`, `Mathf.cpp`: a damaged curve in a state gives a straight line. Before, one with more than 99 vertices was written past the
+- `Graph.cpp`, `Mathf.cpp`: a damaged curve in a state gives a straight line. Unsorted curves aren't damaged, the editor can make them while
+  a horizontal warp is on; they are drawn and sound as in the original. Before, one with more than 99 vertices was written past the
   end of the array and an exponent of many digits never came to an end.
 - `Oversampler`, `WolfShaperPlugin.cpp`: the buffer is made for the largest oversampling in `activate()`, not on the audio thread.
 - `NanoWheel`: fractions of a wheel step, as browsers and touchpads send them, add up.
