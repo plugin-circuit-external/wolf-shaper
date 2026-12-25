@@ -599,7 +599,8 @@ void Graph::rebuildFromString(const char *serializedGraph)
 
         rest = end + 1;
 
-        vertices[i++] = Vertex(x, y, tension, static_cast<CurveType>(type), this);
+        // y stays inside: a vertical warp would make NaN of anything else
+        vertices[i++] = Vertex(x, wolf::clamp(y, 0.0f, 1.0f), tension, static_cast<CurveType>(type), this);
     }
 
     if (*rest == '\0' && i >= 2 && vertices[0].x <= tolerance && vertices[i - 1].x >= 1.0f - tolerance)
