@@ -13,7 +13,8 @@ four curve types, all knobs, buttons and warp selectors, oversampling by draggin
 editor, the knobs' and switches' animations. Loading a state with the editor open, also while a vertex is held, and after reopening. The curve reaches the sound. With the
 audio stopped by the host: drawing, loading, reopening the editor. Resizing the page, and zoom levels from 80 to 200 %.
 
-The same mouse script gives the same curves and values as the original's editor, run natively on a Mac at 100 and 200 %. At 100 % and the
+The same mouse script gives the same curves and values as the original's editor, run natively on a Mac at 100 and 200 %, apart from the
+knobs and the oversampling field at 200 % (see below). At 100 % and the
 same width the pictures are the same to one shade in WebKit and Firefox, and to a few pixels in Chromium. At 200 % they differ only in the
 topmost row of pixels, where the original's has a dark line. The Mac's window is 612 wide at 100 %, the page 611 as the original asks for.
 
@@ -49,5 +50,7 @@ Not tested: the page in a native host, touch.
   end of the array and an exponent of many digits never came to an end.
 - `Oversampler`, `WolfShaperPlugin.cpp`: the buffer is made for the largest oversampling in `activate()`, not on the audio thread.
 - `NanoWheel`: fractions of a wheel step, as browsers and touchpads send them, add up.
+- `NanoKnob`, `NanoWheel`: a drag turns the knobs and the oversampling field as far at 200 % scaling as at 100 %; in the original it turns them
+  twice as far.
 
 New are this folder, the workflow, and a line in the README. The original's workflow is gone.

@@ -108,7 +108,7 @@ bool NanoWheel::onMotion(const MotionEvent &ev)
 
     if (fLeftMouseDown)
     {
-        const float tension = 20.0f;
+        const float tension = 20.0f * getTopLevelWidget()->getScaleFactor();
 
         const int value = (fLeftMouseDownLocation.getY() - ev.pos.getY()) / tension;
 

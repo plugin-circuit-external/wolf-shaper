@@ -143,7 +143,7 @@ bool NanoKnob::onMotion(const MotionEvent &ev)
 {
     if (fLeftMouseDown)
     {
-        const float resistance = 300.0f;
+        const float resistance = 300.0f * getTopLevelWidget()->getScaleFactor();
         const float difference = (fLeftMouseDownLocation.getY() - ev.pos.getY()) / resistance * (fMax - fMin);
 
         fLeftMouseDownLocation.setY(ev.pos.getY());

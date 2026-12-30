@@ -9,7 +9,7 @@ own = ["src/Utils/src/Mathf.cpp"]
 [upstream]
 repository = "https://github.com/wolf-plugins/wolf-shaper"
 commit = "4d7b6a1805d774fad553323bc9325c508428ac9e"
-changes = "Built for WebAssembly with a newer DPF, with the editor as a separate web module. Damaged curves are refused, the oversampling buffer is allocated ahead, and mouse wheels with fractions of a step work."
+changes = "Built for WebAssembly with a newer DPF, with the editor as a separate web module. Damaged curves are refused, the oversampling buffer is allocated ahead, and mouse wheels with fractions of a step work. Knobs turn as far on HiDPI screens as on others."
 
 # The two fonts of the editor, compiled in as arrays
 [[component]]
